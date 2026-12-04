@@ -1,0 +1,21 @@
+.sparkline {
+    width: 10rem;
+    height: 2.5rem;
+}
+
+.empty {
+    color: var(--go-ui-color-text-light);
+    font-size: var(--go-ui-font-size-sm);
+}
+
+.tooltip {
+    border: var(--go-ui-width-separator-thin) solid var(--go-ui-color-separator);
+    border-radius: var(--go-ui-border-radius-sm);
+    background-color: var(--go-ui-color-background);
+    padding: var(--go-ui-spacing-xs) var(--go-ui-spacing-sm);
+    font-size: var(--go-ui-font-size-sm);
+
+    .time {
+        color: var(--go-ui-color-text-light);
+    }
+}

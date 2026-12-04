@@ -14,8 +14,11 @@ type EnumType = NonNullable<AppEnumCollectionExtractionDataSource
     | AppEnumCollectionPyStacLoadDataItemType
     | AppEnumCollectionPyStacLoadDataStatus>;
 
-export default function getEnumLabelFromValue(enumKey: EnumType['label'], enumList: EnumType[]) {
-    if (isNotDefined(enumList)) {
+export default function getEnumLabelFromValue(
+    enumKey: EnumType['key'] | null | undefined,
+    enumList: EnumType[],
+) {
+    if (isNotDefined(enumKey) || isNotDefined(enumList)) {
         return undefined;
     }
     const foundItem = enumList.find((item) => item.key === enumKey);

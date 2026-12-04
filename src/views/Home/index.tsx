@@ -22,6 +22,7 @@ import { type TabType } from '#utils/common';
 import Extraction from './Extraction';
 import Filters from './Filters';
 import Load from './Load';
+import Overview from './Overview';
 import Transformation from './Transform';
 
 import styles from './styles.module.css';
@@ -62,6 +63,7 @@ export function Component() {
                 mainSectionClassName={styles.mainSection}
                 heading="Montandon ETL Monitoring Dashboard"
             >
+                <Overview />
                 <Filters
                     activeTab={activeTab}
                     setFilterField={setFilterField}
