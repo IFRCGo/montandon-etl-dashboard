@@ -178,10 +178,11 @@ function Extraction(props: Props) {
     } = props;
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
     const [isRetriggerBannerVisible, setIsRetriggerBannerVisible] = useState(false);
-    const [page, setPage] = useState<number>(1);
     const alert = useAlert();
     const {
         sortState,
+        page,
+        setPage,
         limit,
         offset,
     } = useFilterState<{
@@ -194,6 +195,11 @@ function Extraction(props: Props) {
         filter: {},
         pageSize: PAGE_SIZE,
     });
+
+    // NOTE: filters are controlled by the parent, so reset to first page when they change
+    useEffect(() => {
+        setPage(1);
+    }, [filter, setPage]);
 
     const order = useMemo(() => {
         if (isNotDefined(sortState.sorting)) {
